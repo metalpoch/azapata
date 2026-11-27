@@ -1,0 +1,1 @@
+"""Azapata application package."""

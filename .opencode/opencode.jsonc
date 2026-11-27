@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // El equipo arranca siempre con Oscar, el orquestador.
+  "default_agent": "oscar",
+  // Modelos vía OpenRouter (endpoint /api/v1, formato OpenAI-compatible).
+  // Credencial: OPENROUTER_API_KEY en el entorno, o /connect → OpenRouter.
+  // Los IDs fueron verificados contra el catálogo de OpenRouter y se fijan
+  // aquí con nombre/costo/límite para que estén disponibles de forma estable.
+  "providers": {
+    "openrouter": {
+      "models": {
+        "anthropic/claude-sonnet-5.5": {
+          "name": "Claude Sonnet 5.5 (tier fuerte)",
+          "cost": { "input": 2, "output": 10 },
+          "limit": { "context": 1048576 }
+        },
+        "google/gemini-3.5-flash": {
+          "name": "Gemini 3.5 Flash (tier medio)",
+          "cost": { "input": 1.5, "output": 9 },
+          "limit": { "context": 1048576 }
+        },
+        "deepseek/deepseek-v4-pro": {
+          "name": "DeepSeek V4 Pro (tier medio-económico)",
+          "cost": { "input": 0.63051, "output": 1.5875 },
+          "limit": { "context": 1048576 }
+        },
+        "deepseek/deepseek-v4-flash": {
+          "name": "DeepSeek V4 Flash (tier económico)",
+          "cost": { "input": 0.09, "output": 0.18 },
+          "limit": { "context": 1048576 }
+        },
+        "qwen/qwen3.6-flash": {
+          "name": "Qwen 3.6 Flash (tier económico)",
+          "cost": { "input": 0.1875, "output": 1.125 },
+          "limit": { "context": 1048576 }
+        }
+      }
+    }
+  }
+  // Los agentes del equipo se definen en .opencode/agents/*.md
+}

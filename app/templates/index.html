@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3ead7">
+  <meta name="description" content="Aparta tu asiento en el baño público de Azapata.">
+  <title>Azapata — Un trono en la frontera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#booking">Saltar a la reserva</a>
+  <div class="site-wrap">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Azapata, inicio">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">AZAPATA</span>
+      </a>
+      <p class="masthead-note">Baños públicos · Frontera de Azapata</p>
+      <span class="open-sign"><span aria-hidden="true"></span> Estación abierta</span>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="rule-star" aria-hidden="true">✳</span> Un descanso en el camino</p>
+          <h1 id="hero-title">Un trono<br>en la <em>frontera.</em></h1>
+          <p class="hero-intro">El desierto puede esperar. Aparta un asiento limpio y tranquilo en la estación de Azapata.</p>
+          <a class="hero-link" href="#booking">Busca tu momento <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Paisaje del desierto al atardecer, con montañas y un letrero de Azapata" role="img">
+          <canvas class="dust-canvas" aria-hidden="true"></canvas>
+          <svg class="desert-scene" viewBox="0 0 760 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dba36d"/><stop offset="1" stop-color="#f0c88e"/></linearGradient>
+              <linearGradient id="mesa" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#a85838"/><stop offset="1" stop-color="#693b2e"/></linearGradient>
+              <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bd7447"/><stop offset="1" stop-color="#754332"/></linearGradient>
+            </defs>
+            <rect width="760" height="370" fill="url(#sky)"/>
+            <circle cx="564" cy="112" r="48" fill="#f6dfaa" opacity=".92"/>
+            <path d="M0 227 92 171l55 33 84-95 69 99 64-51 73 73 87-83 74 56 71-47 91 76v138H0Z" fill="#c17850" opacity=".75"/>
+            <path d="m0 263 106-83 66 46 100-105 74 115 75-55 90 76 85-78 74 68 90-63v186H0Z" fill="url(#mesa)"/>
+            <path d="M0 285q132-34 251 2t236-1q140-42 273 3v81H0Z" fill="url(#earth)"/>
+            <path d="M0 319q119-24 244 8t250-3q137-24 266 2v44H0Z" fill="#59382e" opacity=".67"/>
+            <g fill="#47352b" opacity=".9">
+              <path d="M93 299h6v-31h-6zm-13-23h32v4H80zm3-6h26v3H83zm202 42h5v-24h-5zm-10-18h25v3h-25zm387 14h5v-35h-5zm-13-27h31v4h-31zm4-7h23v3h-23z"/>
+              <path d="M337 318q12-29 23 0m-27 0q14-48 29 0" fill="none" stroke="#47352b" stroke-width="4"/>
+            </g>
+            <g transform="translate(465 236) rotate(-2)">
+              <path d="M13 76h6V0h-6zm114 0h6V0h-6z" fill="#4b3429"/>
+              <path d="M0 8h148v48H0z" fill="#f1dfb8" stroke="#59382e" stroke-width="5"/>
+              <path d="M8 16h132v32H8z" fill="none" stroke="#a34c35" stroke-width="2"/>
+              <text x="74" y="39" text-anchor="middle" fill="#683c2e" font-family="Rye, Georgia, serif" font-size="22" letter-spacing="2">AZAPATA</text>
+            </g>
+            <path d="M0 357q150-15 271 0t237-1q127-12 252 1v13H0Z" fill="#3b2d27"/>
+          </svg>
+          <div class="hero-caption"><span>La parada buena</span><span>32° 46′ N / 115° 33′ O</span></div>
+        </div>
+      </section>
+
+      <section class="booking-section" id="booking" aria-labelledby="booking-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Elige tu parada</p>
+            <h2 id="booking-title" tabindex="-1">Tu asiento te espera.</h2>
+          </div>
+          <p class="utc-note"><span aria-hidden="true">◷</span> Todas las horas son UTC</p>
+        </div>
+
+        <div class="booking-layout">
+          <div class="booking-main">
+            <section class="calendar-panel" aria-label="Calendario para elegir día">
+              <div class="calendar-header">
+                <button class="icon-button" id="month-prev" type="button" aria-label="Mes anterior">‹</button>
+                <h3 id="month-label" aria-live="polite"></h3>
+                <button class="icon-button" id="month-next" type="button" aria-label="Mes siguiente">›</button>
+              </div>
+              <div class="calendar-grid weekday-row" aria-hidden="true">
+                <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sa</span><span>Do</span>
+              </div>
+              <div class="calendar-grid" id="calendar-days" role="group" aria-label="Días disponibles"></div>
+              <p class="calendar-hint">Puedes reservar desde hoy hasta los próximos 60 días.</p>
+            </section>
+
+            <section class="time-panel" aria-labelledby="time-title">
+              <div class="subhead-row">
+                <div><p class="section-kicker">La hora</p><h3 id="time-title">Elige una franja</h3></div>
+                <span class="duration-tag">30 minutos</span>
+              </div>
+              <div class="time-grid" id="time-slots" role="group" aria-label="Franjas de 30 minutos"></div>
+              <p class="time-hint" id="time-hint" aria-live="polite"></p>
+              <p class="loading-note" id="availability-note" aria-live="polite">Cargando disponibilidad…</p>
+            </section>
+
+            <section class="seat-panel" aria-labelledby="seat-title">
+              <div class="subhead-row">
+                <div><p class="section-kicker">La elección final</p><h3 id="seat-title">Escoge tu asiento</h3></div>
+                <span class="selected-time" id="selected-time-label">Elige una hora</span>
+              </div>
+              <div class="seat-legend" aria-label="Estados de los asientos">
+                <span><i class="legend-dot free"></i> Libre</span>
+                <span><i class="legend-dot held"></i> Apartado</span>
+                <span><i class="legend-dot done"></i> Confirmado</span>
+              </div>
+              <div class="seat-grid" id="seat-grid" role="group" aria-label="Asientos disponibles"></div>
+              <div class="seat-action" id="seat-action" aria-live="polite">
+                <p>Selecciona una hora para ver los asientos libres.</p>
+              </div>
+            </section>
+          </div>
+
+          <aside class="reservation-panel" id="my-reservations" aria-labelledby="reservations-title">
+            <div class="reservation-title">
+              <span class="sheriff-star" aria-hidden="true">✳</span>
+              <div><p class="section-kicker">Tu libreta</p><h3 id="reservations-title">Mis reservas</h3></div>
+            </div>
+            <p class="reservation-date" id="reservation-date"></p>
+            <div id="reservation-list" class="reservation-list" aria-live="polite">
+              <p class="empty-state">Todavía no hay reservas para este día.</p>
+            </div>
+            <div class="reservation-footnote"><span aria-hidden="true">✦</span> Los apartados duran 3 minutos. Completa la confirmación antes de que se libere el asiento.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-label="Cómo funciona la reserva">
+        <p><strong>Sin sorpresas en la frontera.</strong> Apartar bloquea tu asiento por 180 segundos. La confirmación es una demostración; no se procesa ningún pago.</p>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">AZAPATA</span></a><p>Buen camino, viajero.</p><span>Hecho para una parada tranquila.</span></footer>
+  </div>
+
+  <button class="sheriff-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="sheriff-chat">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 28 12l10-3-3 10 9 5-9 5 3 10-10-3-4 9-4-9-10 3 3-10-9-5 9-5-3-10 10 3z" fill="currentColor"/><circle cx="24" cy="23" r="8" fill="#f3ead7"/><path d="M20 23h.1M28 23h.1M21 27q3 2 6 0" stroke="#49362b" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="sr-only">Abrir chat con el sheriff</span>
+  </button>
+  <section class="chat-panel" id="sheriff-chat" aria-labelledby="chat-title" hidden>
+    <header class="chat-header"><div class="chat-avatar" aria-hidden="true">✳</div><div><h2 id="chat-title">El sheriff</h2><p>Asistente IA de Azapata</p></div><button class="icon-button chat-close" id="chat-close" type="button" aria-label="Cerrar chat">×</button></header>
+    <p class="chat-privacy">Asistente IA · Tus mensajes se envían a OpenRouter. No compartas datos sensibles.</p>
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+      <p class="chat-bubble sheriff-bubble">Hola, soy el asistente IA de Azapata. ¿En qué puedo ayudarte?</p>
+    </div>
+    <div class="chat-chips" aria-label="Preguntas rápidas">
+      <button type="button" data-message="¿Qué horas hay disponibles?">Ver disponibilidad</button>
+      <button type="button" data-message="¿Qué reservas tengo?">Mis reservas</button>
+    </div>
+    <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input">Escribe un mensaje al sheriff</label><input id="chat-input" name="message" type="text" maxlength="500" placeholder="Pregunta al sheriff…" autocomplete="off" required><button type="submit" aria-label="Enviar mensaje">Enviar</button></form>
+  </section>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
